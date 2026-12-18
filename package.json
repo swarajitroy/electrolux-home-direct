@@ -1,0 +1,9 @@
+{
+  "name": "electrolux-home-direct-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Root manifest so tests/e2e (outside frontend/) can resolve @playwright/test. Run the suite from frontend/: npm run e2e",
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

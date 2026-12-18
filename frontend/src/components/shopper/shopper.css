@@ -1,0 +1,60 @@
+/* Shopper screens 1-2. Values come from the wireframe CSS and DESIGN.md tokens; classes are sh- prefixed. */
+.field input[type='number'] { min-height: 48px; width: 100%; max-width: 30rem; border-radius: 2px; border: 1px solid #011e41; background: #fff; padding: 8px 10px; color: #011e41; font-family: inherit; font-size: 1rem; }
+.sh-grid3 { display: grid; gap: 30px; }
+@media (min-width: 768px) { .sh-grid3 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1025px) { .sh-grid3 { grid-template-columns: repeat(3, 1fr); } }
+.sh-grid2 { display: grid; gap: 30px; }
+@media (min-width: 1025px) { .sh-grid2 { grid-template-columns: 2fr 1fr; } }
+.sh-fieldset { border: 0; margin: 0 0 15px; padding: 0; min-width: 0; }
+.sh-fieldset legend { display: block; font-weight: 600; font-size: max(14px, 0.875rem); margin-bottom: 5px; padding: 0; }
+.sh-sm { font-size: max(14px, 0.875rem); line-height: 1.5; }
+.sh-xs { font-size: 13px; line-height: 1.5; }
+.sh-cap { font-size: 12px; line-height: 18px; color: #596b86; }
+.sh-chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0 0 15px; padding: 0; }
+.sh-fchip { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 30px; border: 1px solid #011e41; border-radius: 2px; background: #fff; color: #011e41; font-family: inherit; font-size: 1rem; cursor: pointer; }
+.sh-fchip[aria-pressed='true'] { background: #011e41; color: #fff; }
+@media (max-width: 575px) { .sh-fchip { padding: 9px 15px; } }
+.sh-status { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 3px 8px; border-radius: 2px; font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase; border: 1px solid #011e41; background: #fff; vertical-align: middle; }
+.sh-status.ok .icon-dot { color: #009561; }
+.sh-status.attn { background: #011e41; color: #fff; }
+.sh-offer { display: flex; flex-direction: column; gap: 10px; }
+.sh-photo { border: 1px solid #d1d3d3; background: #fff; min-height: 210px; display: grid; place-items: center; text-align: center; color: #596b86; padding: 10px; font-size: max(14px, 0.875rem); }
+.sh-price { font-weight: 600; font-size: 1.25rem; margin: 0; }
+.sh-badge { display: inline-block; align-self: flex-start; border: 1px solid #011e41; padding: 3px 6px; font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase; border-radius: 2px; }
+.sh-ref { font-weight: 600; font-size: max(14px, 0.875rem); }
+.sh-skel { background: #f6f6f6; height: 64px; margin-bottom: 10px; }
+.sh-choice { display: flex; gap: 10px; align-items: flex-start; border: 1px solid #d1d3d3; padding: 15px; min-height: 44px; margin-bottom: 10px; background: #fff; cursor: pointer; }
+.sh-choice input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: #011e41; }
+.sh-choice .body { flex: 1; }
+.sh-choice .t { font-weight: 600; display: block; }
+.sh-choice .d { display: block; font-size: max(14px, 0.875rem); }
+.sh-choice .mark { display: none; font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase; color: #295bdd; margin-top: 5px; }
+.sh-choice.selected { outline: 2px solid #295bdd; outline-offset: -1px; }
+.sh-choice.selected .mark { display: block; }
+.sh-day { font-size: 1.25rem; margin: 15px 0 10px; }
+.sh-summary { border: 1px solid #d1d3d3; background: #fff; margin-bottom: 20px; }
+.sh-summary h2 { background: #eaeef2; padding: 10px 20px; font-weight: 600; font-size: 1.25rem; margin: 0; }
+.sh-summary .sb { padding: 15px 20px; }
+.sh-row { display: flex; justify-content: space-between; gap: 15px; padding: 8px 0; border-bottom: 1px solid #d1d3d3; }
+.sh-row .amt { font-weight: 600; text-align: right; }
+.sh-scrim { position: fixed; inset: 0; background: #64656899; display: grid; place-items: center; padding: 15px; z-index: 50; }
+.sh-dialog { background: #fff; border-radius: 8px; box-shadow: 0 7px 55px rgba(1, 30, 65, 0.1); max-width: 560px; width: 100%; padding: 20px 30px; }
+.sh-dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.sh-dialog h2:focus { outline: none; }
+.sh-details { border-bottom: 1px solid #d1d3d3; margin-bottom: 10px; }
+.sh-details summary { font-size: 1.125rem; padding: 15px 30px 15px 0; cursor: pointer; min-height: 44px; }
+
+/* Screens 3-4: fit check, checkout and pay. */
+.sh-rec { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 15px 30px; margin: 0 0 15px; }
+.sh-rec dt { font-size: 12px; line-height: 18px; color: #6b7280; }
+.sh-rec dd { margin: 0; font-weight: 600; color: #1f2937; }
+.sh-opt { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.sh-opt input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: #011e41; }
+.sh-pr { font-weight: 600; white-space: nowrap; }
+.sh-linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: #011e41; text-decoration: underline; cursor: pointer; min-height: 24px; }
+.sh-total { border-bottom: 0; padding-top: 15px; font-weight: 600; font-size: 1.25rem; }
+.sh-frame { display: block; width: 100%; min-height: 330px; border: 1px solid #d1d3d3; background: #fff; }
+.sh-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 3px 8px; border-radius: 2px; font-size: 12px; line-height: 16px; font-weight: 600; text-transform: uppercase; border: 1px solid #011e41; background: #fff; margin-right: 6px; vertical-align: middle; }
+.sh-field-note { max-width: 30rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn:has(+ .vh:focus-visible) { outline: 2px solid #011e41; outline-offset: 2px; }
