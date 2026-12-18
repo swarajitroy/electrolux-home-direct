@@ -1,0 +1,29 @@
+---
+services:
+  backend:
+    build:
+      context: ./backend
+    x-preview-port: 9000
+    env_file: ./backend/dev.env
+    environment:
+      DATABASE_URL: sqlite:////data/app.db
+      ENVIRONMENT: development
+      SEED_ON_START: "true"
+      EVIDENCE_STORAGE_DIR: /data/evidence
+    ports:
+      - "9000:9000"
+    volumes:
+      - backend-data:/data
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BACKEND_HOST: backend
+    x-preview-port: 80
+    ports:
+      - "80:80"
+    depends_on: [backend]
+
+volumes:
+  backend-data:

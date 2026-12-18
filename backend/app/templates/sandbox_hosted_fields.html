@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandbox payment fields</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 0; padding: 12px; color: #111; }
+  label { display: block; font-weight: 600; margin: 8px 0 4px; }
+  input, select, button { font: inherit; padding: 10px; width: 100%; box-sizing: border-box; min-height: 44px; }
+  button { margin-top: 12px; cursor: pointer; }
+  .note { color: #555; font-size: 12px; margin-top: 8px; }
+  #status { margin-top: 8px; min-height: 1.4em; }
+</style>
+</head>
+<body>
+<main>
+  <p class="note">Sandbox provider. Test cards only, no real payment is taken.</p>
+  <form id="f" autocomplete="off">
+    <label for="preset">Test card scenario</label>
+    <select id="preset"></select>
+    <label for="card">Card number</label>
+    <input id="card" inputmode="numeric" autocomplete="off" maxlength="23" required>
+    <button type="submit">Use this card</button>
+  </form>
+  <div id="status" role="status" aria-live="polite"></div>
+  <p class="note"><a href="/api/v1/sandbox/psp/terms" target="_blank" rel="noopener">Payment terms</a></p>
+</main>
+<script>
+  var PARENT_ORIGIN = __PARENT_ORIGIN__;
+  var CARDS = __TEST_CARDS__;
+  var labels = {approve: "Approved", decline: "Declined", timeout: "Provider timeout", ambiguous: "Ambiguous result", capture_fail: "Capture fails later"};
+  var preset = document.getElementById("preset"), card = document.getElementById("card"), status = document.getElementById("status");
+  CARDS.forEach(function (c) {
+    var o = document.createElement("option");
+    o.value = c.number; o.textContent = (labels[c.outcome] || c.outcome) + " (" + c.number + ")";
+    preset.appendChild(o);
+  });
+  card.value = CARDS.length ? CARDS[0].number : "";
+  preset.addEventListener("change", function () { card.value = preset.value; });
+  document.getElementById("f").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    status.textContent = "Working...";
+    fetch("/api/v1/sandbox/psp/tokens", {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({test_card: card.value})
+    }).then(function (r) { return r.json().then(function (b) { return {ok: r.ok, body: b}; }); })
+      .then(function (res) {
+        card.value = "";
+        if (!res.ok) { status.textContent = "Use one of the sandbox test card numbers."; return; }
+        status.textContent = "Card accepted by the sandbox.";
+        if (window.parent !== window) {
+          window.parent.postMessage({type: "psp.token", token: res.body.token}, PARENT_ORIGIN || window.location.origin);
+        }
+      })
+      .catch(function () { status.textContent = "The sandbox is unavailable."; });
+  });
+</script>
+</body>
+</html>
